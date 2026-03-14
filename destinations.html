@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Explore Kenya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8faf8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2E7D32;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "🦁";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #4CAF50;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #2E7D32;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            margin-top: 76px;
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.85), rgba(76, 175, 80, 0.75)), 
+                        url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .destinations-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #2E7D32;
+            margin-bottom: 0.5rem;
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .destination-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .destination-image {
+            height: 280px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .destination-badge {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: #4CAF50;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .destination-content {
+            padding: 2rem;
+        }
+
+        .destination-content h3 {
+            font-size: 1.8rem;
+            color: #2E7D32;
+            margin-bottom: 0.5rem;
+        }
+
+        .location {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .description {
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: #2E7D32;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #2E7D32;
+        }
+
+        .explore-btn:hover {
+            background: white;
+            color: #2E7D32;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: #1B5E20;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .destinations-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Explore Kenya</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="accommodation.html">Accommodation</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="booking.html">Booking</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Popular Destinations</h1>
+            <p>Discover Kenya's most iconic locations and hidden gems</p>
+        </div>
+    </section>
+
+    <section class="destinations-container">
+        <div class="section-header">
+            <h2>Where to Go</h2>
+            <p style="color: #666;">From wildlife reserves to coastal paradises</p>
+        </div>
+
+        <div class="destinations-grid">
+            <div class="destination-card">
+                <div class="destination-image" style="background-image: url('https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800')">
+                    <span class="destination-badge">Must Visit</span>
+                </div>
+                <div class="destination-content">
+                    <h3>Maasai Mara</h3>
+                    <div class="location">📍 Narok County</div>
+                    <p class="description">World-famous for the Great Migration and exceptional game viewing. Home to the Big Five and vast grasslands dotted with acacia trees.</p>
+                    <a href="booking.html" class="explore-btn">Explore Now</a>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image" style="background-image: url('https://images.unsplash.com/photo-1589553416260-f586c8f1514f?w=800')">
+                    <span class="destination-badge">Beach</span>
+                </div>
+                <div class="destination-content">
+                    <h3>Diani Beach</h3>
+                    <div class="location">📍 Kwale County</div>
+                    <p class="description">Pristine white sand beaches with crystal clear turquoise waters. Perfect for swimming, diving, and relaxing by the Indian Ocean.</p>
+                    <a href="booking.html" class="explore-btn">Explore Now</a>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image" style="background-image: url('https://images.unsplash.com/photo-1543168256-418811576931?w=800')">
+                    <span class="destination-badge">Mountain</span>
+                </div>
+                <div class="destination-content">
+                    <h3>Mount Kenya</h3>
+                    <div class="location">📍 Central Kenya</div>
+                    <p class="description">Africa's second-highest peak offering breathtaking climbing experiences, unique alpine vegetation, and stunning glacier views.</p>
+                    <a href="booking.html" class="explore-btn">Explore Now</a>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image" style="background-image: url('https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=800')">
+                    <span class="destination-badge">Wildlife</span>
+                </div>
+                <div class="destination-content">
+                    <h3>Amboseli National Park</h3>
+                    <div class="location">📍 Kajiado County</div>
+                    <p class="description">Famous for large elephant herds and spectacular views of Mount Kilimanjaro. Excellent bird watching and game drives.</p>
+                    <a href="booking.html" class="explore-btn">Explore Now</a>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image" style="background-image: url('https://images.unsplash.com/photo-1534177616072-ef7dc138a023?w=800')">
+                    <span class="destination-badge">Safari</span>
+                </div>
+                <div class="destination-content">
+                    <h3>Tsavo National Parks</h3>
+                    <div class="location">📍 Coast & Eastern</div>
+                    <p class="description">Kenya's largest national park system featuring red elephants, diverse landscapes, and abundant wildlife in both Tsavo East and West.</p>
+                    <a href="booking.html" class="explore-btn">Explore Now</a>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image" style="background-image: url('https://images.unsplash.com/photo-1575550959106-5a7defe28b56?w=800')">
+                    <span class="destination-badge">Culture</span>
+                </div>
+                <div class="destination-content">
+                    <h3>Lamu Island</h3>
+                    <div class="location">📍 Lamu County</div>
+                    <p class="description">UNESCO World Heritage Site with rich Swahili culture, ancient architecture, and donkey transport. A step back in time.</p>
+                    <a href="booking.html" class="explore-btn">Explore Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="tagline">Adventure • Wildlife • Culture</div>
+            <div class="copyright">&copy; 2026 Explore Kenya. All rights reserved. | Your Gateway to African Safari</div>
+        </div>
+    </footer>
+</body>
+</html>

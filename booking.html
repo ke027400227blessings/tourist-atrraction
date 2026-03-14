@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Trip - Explore Kenya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8faf8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2E7D32;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "🦁";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #4CAF50;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #2E7D32;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            margin-top: 76px;
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.85), rgba(76, 175, 80, 0.75)), 
+                        url('https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .booking-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .booking-container {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .booking-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .booking-header h2 {
+            font-size: 2.2rem;
+            color: #2E7D32;
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-header p {
+            color: #666;
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.9rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+            background: white;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .submit-btn {
+            grid-column: 1 / -1;
+            padding: 1.2rem;
+            background: #2E7D32;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: #1B5E20;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(46, 125, 50, 0.3);
+        }
+
+        .booking-summary {
+            background: #f0f7f0;
+            border-left: 4px solid #4CAF50;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .booking-summary h3 {
+            color: #2E7D32;
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-summary p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            background: #1B5E20;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .booking-form,
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-container {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Explore Kenya</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="accommodation.html">Accommodation</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="booking.html">Booking</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Book Your Adventure</h1>
+            <p>Start planning your dream Kenyan safari today</p>
+        </div>
+    </section>
+
+    <section class="booking-section">
+        <div class="booking-container">
+            <div class="booking-header">
+                <h2>Reservation Form</h2>
+                <p>Fill in your details and we'll get back to you within 24 hours</p>
+            </div>
+
+            <div class="booking-summary">
+                <h3>📋 Booking Information</h3>
+                <p>Complete this form to request a booking. Our team will contact you to confirm availability and provide payment details. No payment is required at this stage.</p>
+            </div>
+
+            <form class="booking-form" onsubmit="event.preventDefault(); handleBooking();">
+                <div class="form-group">
+                    <label for="firstName">First Name *</label>
+                    <input type="text" id="firstName" name="firstName" required placeholder="John">
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last Name *</label>
+                    <input type="text" id="lastName" name="lastName" required placeholder="Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required placeholder="john@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+254 700 000 000">
+                </div>
+
+                <div class="form-group">
+                    <label for="destination">Preferred Destination *</label>
+                    <select id="destination" name="destination" required>
+                        <option value="">Select a destination</option>
+                        <option value="maasai-mara">Maasai Mara</option>
+                        <option value="amboseli">Amboseli National Park</option>
+                        <option value="tsavo">Tsavo National Parks</option>
+                        <option value="diani">Diani Beach</option>
+                        <option value="mount-kenya">Mount Kenya</option>
+                        <option value="lamu">Lamu Island</option>
+                        <option value="nairobi">Nairobi City</option>
+                        <option value="custom">Custom Itinerary</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="checkIn">Check-in Date *</label>
+                        <input type="date" id="checkIn" name="checkIn" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="checkOut">Check-out Date *</label>
+                        <input type="date" id="checkOut" name="checkOut" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="accommodation">Accommodation Type *</label>
+                    <select id="accommodation" name="accommodation" required>
+                        <option value="">Select accommodation type</option>
+                        <option value="safari-lodge">Safari Lodge</option>
+                        <option value="luxury-tent">Luxury Tented Camp</option>
+                        <option value="hotel">City Hotel</option>
+                        <option value="beach-resort">Beach Resort</option>
+                        <option value="guesthouse">Guesthouse</option>
+                        <option value="camping">Camping</option>
+                        <option value="eco-lodge">Eco-Lodge</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="guests">Number of Guests *</label>
+                    <select id="guests" name="guests" required>
+                        <option value="">Select number</option>
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5-6">5-6 Guests</option>
+                        <option value="7-10">7-10 Guests</option>
+                        <option value="10+">10+ Guests</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="specialRequests">Special Requests or Requirements</label>
+                    <textarea id="specialRequests" name="specialRequests" placeholder="Dietary requirements, accessibility needs, special occasions, etc."></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="message">Additional Information</label>
+                    <textarea id="message" name="message" placeholder="Tell us more about what you're looking for in your trip..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Request Booking</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="tagline">Adventure • Wildlife • Culture</div>
+            <div class="copyright">&copy; 2026 Explore Kenya. All rights reserved. | Your Gateway to African Safari</div>
+        </div>
+    </footer>
+
+    <script>
+        function handleBooking() {
+            alert('Thank you for your booking request! We will contact you within 24 hours to confirm your reservation.');
+            document.querySelector('.booking-form').reset();
+        }
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkIn').setAttribute('min', today);
+        document.getElementById('checkOut').setAttribute('min', today);
+
+        // Update checkout min date when checkin changes
+        document.getElementById('checkIn').addEventListener('change', function() {
+            document.getElementById('checkOut').setAttribute('min', this.value);
+        });
+    </script>
+</body>
+</html>
